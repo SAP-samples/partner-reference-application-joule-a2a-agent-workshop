@@ -194,6 +194,11 @@ LITELLM_MASTER_KEY=sk-sap-dummy-key
 LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true
 ```
 
+> [!WARNING]
+> **Never commit `.env` files or any file containing secrets to GitHub or any shared repository.** Ensure `.env` is listed in your `.gitignore` before initializing or committing to a repository. Treat all credentials, API keys, and service binding values as sensitive — they must not be shared via version control, chat tools, or any common storage platform.
+>
+> `LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true` is set here **for the duration of this workshop only**. This setting bypasses master key validation and is **not advisable in a production landscape**. For any production or shared deployment, remove this flag and implement proper security and authorization controls for LiteLLM.
+
 </details>
 
 ### macOS
@@ -243,6 +248,11 @@ LITELLM_MASTER_KEY=sk-sap-dummy-key
 LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true
 ```
 
+> [!WARNING]
+> **Never commit `.env` files or any file containing secrets to GitHub or any shared repository.** Ensure `.env` is listed in your `.gitignore` before initializing or committing to a repository. Treat all credentials, API keys, and service binding values as sensitive — they must not be shared via version control, chat tools, or any common storage platform.
+>
+> `LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true` is set here **for the duration of this workshop only**. This setting bypasses master key validation and is **not advisable in a production landscape**. For any production or shared deployment, remove this flag and implement proper security and authorization controls for LiteLLM.
+
 </details>
 
 ### Navigate to Your Workspace and Create a Dedicated Folder for LiteLLM
@@ -254,6 +264,9 @@ cd litellm
 ```
 
 ### Create LiteLLM Config
+
+> [!WARNING]
+> **Never commit `litellm_config.yaml` or any configuration file containing secrets (API keys, client credentials, authentication URLs) to GitHub or any shared repository.** Add both `.env` and `litellm_config.yaml` to your `.gitignore`. Service binding values such as `clientid`, `clientsecret`, and `url` are sensitive credentials and must not be shared via version control, chat tools, wikis, or any common storage platform.
 
 Create a file litellm_config.yaml file and add the below configuration
 
