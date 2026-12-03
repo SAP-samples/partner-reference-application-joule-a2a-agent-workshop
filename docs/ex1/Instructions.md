@@ -316,6 +316,9 @@ Additional properties:
 
 > The URL must match the deployed CF app route — no trailing path, no `/mcp/...`.
 
+> [!CAUTION]
+> **`NoAuthentication` is used here solely to simplify this workshop.** It means any caller that can reach the endpoint can invoke the agent without credentials. **This configuration must never leave the throwaway workshop landscape.** Before promoting this destination to any persistent, shared, or production environment, replace `NoAuthentication` with an appropriate authentication mechanism (e.g. `OAuth2ClientCredentials` or `OAuth2JWTBearer`) and restrict network access accordingly.
+
 ---
 
 ## Environment Variables — Where to Get Each Value
