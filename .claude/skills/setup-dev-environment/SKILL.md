@@ -20,9 +20,10 @@ The authoritative reference is **`docs/ex0/Setup-Local-Environment.md`**.
 ## How to approach this
 
 1. **Detect the OS** — ask the user if not obvious from context (macOS or Windows).
-2. **Run the auto-install script** for their OS below — it checks each tool and installs any that are missing or on the wrong version immediately, without asking first.
-3. **Re-verify** after the script completes using the verification block.
-4. **Report** what was already installed, what was newly installed, and anything that needs manual follow-up (e.g. Step 10 — SAP AI Core / LiteLLM).
+2. **Ask for permission** — before running any install commands, explicitly ask the user for permission to install or modify tools on their machine.
+3. **Run the auto-install script** for their OS below — it checks each tool and installs any that are missing or on the wrong version immediately, without asking first.
+4. **Re-verify** after the script completes using the verification block.
+5. **Report** what was already installed, what was newly installed, and anything that needs manual follow-up (e.g. Step 10 — SAP AI Core / LiteLLM).
 
 ---
 

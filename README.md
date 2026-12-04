@@ -118,6 +118,8 @@ SAP Build Work Zone serves as the **entry point for end users** to interact with
 - **Joule Booster** — The SAP BTP Booster "Enable Joule" provisions all necessary services (Joule DAS, AI Core entitlements) and wires them into SAP Build Work Zone.
 - **Destination-based routing** — SAP Build Work Zone with Joule uses a SAP BTP destination to communicate with the deployed A2A agent on SAP BTP, Cloud Foundry environment. The agent itself handles authentication to downstream services (e.g., the CAP Poetry Slam Manager) using `OAuth2ClientCredentials`. Principal propagation from Joule to the agent is out of scope for this exercise.
 
+> [!NOTE]
+> **Production consideration — Principal Propagation:** For this workshop, the agent authenticates to the CAP application using `OAuth2ClientCredentials` (technical user). In a productive scenario, **`OAuth2UserTokenExchange` or `OAuth2JWTBearer` (principal propagation) should be used** so that the CAP application enforces per-user authorization and audit logging reflects the actual end user identity rather than a shared technical identity. This is out of scope for the training.
 ---
 
 ## Joule A2A Plugin (Agent Toolkit)
