@@ -16,7 +16,7 @@
 
 > [!NOTE]
 > If the "Custom Identity Provider for Applications" is missing, choose **Establish Trust**.  
-> 1. Choose the **aywjhejac.accounts.ondemand.com** tenant.
+> 1. Choose the **<IAS Origin key>.accounts.ondemand.com** tenant.
 > 2. Confirm all default settings and change the description to *Identity Authentication for business users*.
 > 3. Edit the **Default identity provider** and remove the *Available for User Logon* indicator.
 

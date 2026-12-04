@@ -119,7 +119,7 @@ git checkout agent
 
 ```bash
 # Target the Agent subaccount Cloud Foundry endpoint
-cf login -a https://api.cf.eu10-005.hana.ondemand.com --origin aywjhejac-platform
+cf login -a https://api.cf.eu10-005.hana.ondemand.com --origin <IAS Origin Key>
 # Enter your BTP credentials and select the CF org and space
 ```
 
@@ -136,18 +136,22 @@ When prompted, choose org `prahowpa-ja<nnn>` and space `dev`.
 7. Copy the values for `uaa.clientid` for `CLIENT_ID`, and `uaa.clientsecret` for `CLIENT_SECRET`.
 8. Open a Terminal (in VS Code or your system terminal).
 9. Run the following command:
-
    **macOS / Linux (bash):**
 
    ```bash
-   joule login --sso-passcode --no-app-tid --apiurl https://<BTP_ACCOUNT_SUBDOMAIN>.eu10.sapdas.cloud.sap -a '<AUTHENTICATION_URL>' -c '<CLIENT_ID>' -s '<CLIENT_SECRET>'
+   joule login --sso-passcode --no-app-tid --apiurl https://<BTP_ACCOUNT_SUBDOMAIN>.eu10.sapdas.cloud.sap -a '<AUTHENTICATION_URL>'
    ```
 
    **Windows (PowerShell — use double quotes):**
 
    ```powershell
-   joule login --sso-passcode --no-app-tid --apiurl "https://<BTP_ACCOUNT_SUBDOMAIN>.eu10.sapdas.cloud.sap" -a "<AUTHENTICATION_URL>" -c "<CLIENT_ID>" -s "<CLIENT_SECRET>"
+   joule login --sso-passcode --no-app-tid --apiurl "https://<BTP_ACCOUNT_SUBDOMAIN>.eu10.sapdas.cloud.sap" -a "<AUTHENTICATION_URL>"
    ```
+
+   After pressing Enter, the CLI will prompt you for the client credentials. Enter the values saved from step 7 above:
+
+   - **Instance Client ID:** enter the `uaa.clientid` value
+   - **Instance Client Secret:** enter the `uaa.clientsecret` value
 
    > **`--no-app-tid` flag:** Suppresses the application tenant ID prompt. Without this flag the CLI asks for an additional tenant ID that is not required in this setup.
 
@@ -197,6 +201,10 @@ Copy the route of `psm-joule-agent-srv` — this is your `<AGENT-SERVICE-URL>`.
     | URL            | psm-joule-agent-srv URL you've copied earlier |
     | Proxy Type     | Internet                               |
     | Authentication | NoAuthentication                       |
+
+> [!CAUTION]
+> **`NoAuthentication` is used here solely to simplify this workshop.** It means any caller that can reach the endpoint can invoke the agent without credentials. **This configuration must never leave the throwaway workshop landscape.** Before promoting this destination to any persistent, shared, or production environment, replace `NoAuthentication` with an appropriate authentication mechanism (e.g. `OAuth2ClientCredentials` or `OAuth2JWTBearer`) and restrict network access accordingly.
+
 
 5. Under **Additional Properties**, add:
 

@@ -18,13 +18,13 @@ Use this sheet to record credentials and values you collect during the workshop.
 
 | Field                | Value                                                                                                                                 |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| Global Account URL   | `https://emea.cockpit.btp.cloud.sap/cockpit/?idp=aywjhejac.accounts.ondemand.com#/globalaccount/b3eb37fc-460b-48ac-9768-6b5b419b389c` |
+| Global Account URL   | `https://emea.cockpit.btp.cloud.sap/cockpit/?idp=<idp_domain>#/globalaccount/<globalaccountID>` |
 | Subaccount Name      | `HOW-PA Joule Agent <nnn>`                                                                                                            |
 | Subaccount Subdomain | `prahowpa-ja<nnn>`                                                                                                                    |
 | CF API Endpoint      | `https://api.cf.eu10-005.hana.ondemand.com`                                                                                           |
 | CF Org               | `prahowpa-ja<nnn>`                                                                                                                    |
 | CF Space             | `dev`                                                                                                                                 |
-| IAS Origin           | `aywjhejac-platform`                                                                                                                  |
+| IAS Origin           | `<IAS>`                                                                                                                  |
 
 ---
 
